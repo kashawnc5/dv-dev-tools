@@ -1,0 +1,35 @@
+DV CODE FORMATTER CHANGELOG
+
+CF_1_2
+- Added Section Spacing preference with none, major, and generous levels.
+- Adds blank lines between recognizable HTML landmarks, JavaScript functions/classes/actions, and CSS selector groups.
+- Automatic section spacing preserves its inserted blank lines during final cleanup.
+- Updated preference summary and Reset Preferences behavior.
+- Updated README with usage and limitations.
+
+CF_1_1
+- Revised HTML formatter to distinguish block-level tags from inline elements.
+- Keeps inline text and inline tags together when practical.
+- Improves indentation of nested block elements.
+- Keeps tag attributes on the same line.
+- Handles common void elements as individual lines.
+- Preserves comments and declarations as separate lines.
+- Updated documentation to describe formatter limitations.
+
+v1.0
+- Initial standalone release.
+- Single-screen upload workflow with expandable horizontal Formatting Preferences bar.
+- One-file-at-a-time local processing.
+- HTML, XML, CSS, JSON, basic JavaScript, Markdown and plain-text formatter paths.
+- Side-by-side original and formatted preview.
+- Download and copy formatted output.
+- Light/dark theme and shared DV Dev Tools assets.
+- Original file is never overwritten.
+
+
+Revision update (CF)
+- Shared branding and DVDS Core package integration.
+- Added CF tool logo and consistent compact header identity.
+- Added complete dvd_v2.0 folder for offline, standalone use.
+- Applied Electric purple tool accent theme.
+- Existing application workflows retained.

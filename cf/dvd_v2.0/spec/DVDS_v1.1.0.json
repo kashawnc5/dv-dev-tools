@@ -1,0 +1,1021 @@
+{
+  "standard": {
+    "name": "DV Documentation Standard",
+    "abbreviation": "DVDS",
+    "version": "1.1.0",
+    "status": "technical-specification",
+    "encoding": "UTF-8",
+    "format": "JSON",
+    "purpose": "A language-independent documentation convention shared by independent DV developer tools.",
+    "prefix": "@dv.",
+    "principles": [
+      "Minimum documentation, maximum reuse.",
+      "Automatically detect information whenever reasonably possible.",
+      "Document intent and behavior that cannot be reliably inferred.",
+      "Preserve existing documentation.",
+      "Never invent missing information.",
+      "Support multiple programming languages.",
+      "Maintain backward compatibility whenever possible."
+    ],
+    "supersedes": "1.0.0",
+    "change_summary": "Adds deterministic hybrid parsing, strict documentation association, language adapter contracts, normalized JSON output, diagnostics, and conformance requirements."
+  },
+  "documentation": {
+    "scopes": [
+      {
+        "id": "project",
+        "description": "The overall software project."
+      },
+      {
+        "id": "file",
+        "description": "An individual source or project file."
+      },
+      {
+        "id": "module",
+        "description": "A logical software module."
+      },
+      {
+        "id": "class",
+        "description": "A class or interface."
+      },
+      {
+        "id": "function",
+        "description": "A function or method."
+      },
+      {
+        "id": "section",
+        "description": "A meaningful section of code."
+      }
+    ],
+    "syntax": {
+      "general": "@dv.identifier value",
+      "parameter": "@dv.param name | type | description",
+      "returns": "@dv.returns type | description",
+      "dependency": "@dv.depends dependency-name",
+      "example": "@dv.example description | example",
+      "repetition": "Identifiers may be repeated when multiple values are needed.",
+      "empty_fields": "Do not add empty fields solely to preserve a fixed number of separators.",
+      "comment_syntax": "Identifiers are placed inside the native comment syntax of the source language."
+    },
+    "identifiers": [
+      {
+        "name": "description",
+        "token": "@dv.description",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function",
+          "section"
+        ],
+        "value": "text",
+        "purpose": "Explains the purpose of a component."
+      },
+      {
+        "name": "purpose",
+        "token": "@dv.purpose",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function",
+          "section"
+        ],
+        "value": "text",
+        "purpose": "Explains why a component exists."
+      },
+      {
+        "name": "responsibility",
+        "token": "@dv.responsibility",
+        "scope": [
+          "file",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "text",
+        "purpose": "Describes the component's primary responsibility."
+      },
+      {
+        "name": "status",
+        "token": "@dv.status",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "text",
+        "purpose": "Identifies a documented development status."
+      },
+      {
+        "name": "version",
+        "token": "@dv.version",
+        "scope": [
+          "project",
+          "file",
+          "module"
+        ],
+        "value": "text",
+        "purpose": "Records an explicitly documented version."
+      },
+      {
+        "name": "author",
+        "token": "@dv.author",
+        "scope": [
+          "project",
+          "file",
+          "module"
+        ],
+        "value": "text",
+        "purpose": "Records an explicitly supplied author."
+      },
+      {
+        "name": "since",
+        "token": "@dv.since",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "text",
+        "purpose": "Identifies the version in which a component was introduced."
+      },
+      {
+        "name": "see",
+        "token": "@dv.see",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function",
+          "section"
+        ],
+        "value": "reference",
+        "purpose": "References related components or documentation."
+      },
+      {
+        "name": "project",
+        "token": "@dv.project",
+        "scope": [
+          "project"
+        ],
+        "value": "text",
+        "purpose": "Project name."
+      },
+      {
+        "name": "feature",
+        "token": "@dv.feature",
+        "scope": [
+          "project",
+          "module"
+        ],
+        "value": "text",
+        "purpose": "Describes a project or module feature."
+      },
+      {
+        "name": "requirement",
+        "token": "@dv.requirement",
+        "scope": [
+          "project"
+        ],
+        "value": "text",
+        "purpose": "Identifies a software requirement."
+      },
+      {
+        "name": "install",
+        "token": "@dv.install",
+        "scope": [
+          "project"
+        ],
+        "value": "text",
+        "purpose": "Documents installation instructions."
+      },
+      {
+        "name": "usage",
+        "token": "@dv.usage",
+        "scope": [
+          "project",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "text",
+        "purpose": "Documents how a component is used."
+      },
+      {
+        "name": "configuration",
+        "token": "@dv.configuration",
+        "scope": [
+          "project",
+          "module"
+        ],
+        "value": "text",
+        "purpose": "Documents configuration options."
+      },
+      {
+        "name": "contributor",
+        "token": "@dv.contributor",
+        "scope": [
+          "project"
+        ],
+        "value": "text",
+        "purpose": "Identifies a project contributor."
+      },
+      {
+        "name": "license",
+        "token": "@dv.license",
+        "scope": [
+          "project",
+          "file"
+        ],
+        "value": "text",
+        "purpose": "Identifies the software license."
+      },
+      {
+        "name": "file",
+        "token": "@dv.file",
+        "scope": [
+          "file"
+        ],
+        "value": "text",
+        "purpose": "Documents a file's intended identity."
+      },
+      {
+        "name": "module",
+        "token": "@dv.module",
+        "scope": [
+          "module",
+          "file"
+        ],
+        "value": "text",
+        "purpose": "Identifies a module."
+      },
+      {
+        "name": "depends",
+        "token": "@dv.depends",
+        "scope": [
+          "file",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "dependency-name",
+        "purpose": "Documents a dependency."
+      },
+      {
+        "name": "param",
+        "token": "@dv.param",
+        "scope": [
+          "function"
+        ],
+        "value": "name | type | description",
+        "purpose": "Documents a function or method parameter."
+      },
+      {
+        "name": "returns",
+        "token": "@dv.returns",
+        "scope": [
+          "function"
+        ],
+        "value": "type | description",
+        "purpose": "Documents a return value."
+      },
+      {
+        "name": "throws",
+        "token": "@dv.throws",
+        "scope": [
+          "function"
+        ],
+        "value": "type | description",
+        "purpose": "Documents an error or exception."
+      },
+      {
+        "name": "example",
+        "token": "@dv.example",
+        "scope": [
+          "project",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "description | example",
+        "purpose": "Provides a usage example."
+      },
+      {
+        "name": "side-effect",
+        "token": "@dv.side-effect",
+        "scope": [
+          "function"
+        ],
+        "value": "text",
+        "purpose": "Identifies an external or state-changing effect."
+      },
+      {
+        "name": "extends",
+        "token": "@dv.extends",
+        "scope": [
+          "class"
+        ],
+        "value": "type-name",
+        "purpose": "Documents an inherited class."
+      },
+      {
+        "name": "implements",
+        "token": "@dv.implements",
+        "scope": [
+          "class"
+        ],
+        "value": "type-name",
+        "purpose": "Documents an implemented interface."
+      },
+      {
+        "name": "property",
+        "token": "@dv.property",
+        "scope": [
+          "class"
+        ],
+        "value": "name | type | description",
+        "purpose": "Documents a class or interface property."
+      },
+      {
+        "name": "constructor",
+        "token": "@dv.constructor",
+        "scope": [
+          "class"
+        ],
+        "value": "text",
+        "purpose": "Documents constructor behavior."
+      },
+      {
+        "name": "todo",
+        "token": "@dv.todo",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function",
+          "section"
+        ],
+        "value": "text",
+        "purpose": "Identifies unfinished work."
+      },
+      {
+        "name": "fixme",
+        "token": "@dv.fixme",
+        "scope": [
+          "project",
+          "file",
+          "module",
+          "class",
+          "function",
+          "section"
+        ],
+        "value": "text",
+        "purpose": "Identifies a known issue requiring correction."
+      },
+      {
+        "name": "deprecated",
+        "token": "@dv.deprecated",
+        "scope": [
+          "file",
+          "module",
+          "class",
+          "function"
+        ],
+        "value": "text",
+        "purpose": "Identifies functionality that should no longer be used."
+      },
+      {
+        "name": "section",
+        "token": "@dv.section",
+        "scope": [
+          "file",
+          "module",
+          "section"
+        ],
+        "value": "text",
+        "purpose": "Names a meaningful code section."
+      }
+    ]
+  },
+  "detection": {
+    "policy": "Prefer reliable source-code or filesystem detection over requiring duplicate annotations.",
+    "detectable_information": [
+      {
+        "item": "file_name",
+        "source": "filesystem"
+      },
+      {
+        "item": "function_name",
+        "source": "source_declaration"
+      },
+      {
+        "item": "parameter_names",
+        "source": "function_declaration"
+      },
+      {
+        "item": "class_name",
+        "source": "class_declaration"
+      },
+      {
+        "item": "imports",
+        "source": "source_code"
+      },
+      {
+        "item": "exports",
+        "source": "source_code"
+      },
+      {
+        "item": "file_relationships",
+        "source": "import_and_reference_analysis"
+      },
+      {
+        "item": "directory_structure",
+        "source": "project_files"
+      }
+    ],
+    "provenance": {
+      "developer_documented": "Information explicitly supplied in DVDS comments or project metadata.",
+      "automatically_detected": "Information extracted from source code or project files.",
+      "unknown": "Information that cannot be reliably established."
+    },
+    "rules": [
+      "Do not present automatically detected information as developer-confirmed intent.",
+      "Do not infer business rules or undocumented behavior.",
+      "If information cannot be reliably detected or documented, mark it unknown or omit it."
+    ]
+  },
+  "documentation_levels": {
+    "default": "minimal",
+    "levels": [
+      {
+        "id": "minimal",
+        "description": "Default level.",
+        "expectations": [
+          "Describe the purpose of important components.",
+          "Document non-obvious behavior.",
+          "Document important side effects and business rules.",
+          "Automatically detect names, parameters, classes, and relationships."
+        ]
+      },
+      {
+        "id": "standard",
+        "expectations": [
+          "Add parameter descriptions.",
+          "Add return descriptions.",
+          "Document dependencies and important exceptions.",
+          "Describe important modules and project features."
+        ]
+      },
+      {
+        "id": "detailed",
+        "expectations": [
+          "Include usage examples.",
+          "Document configuration and requirements.",
+          "Explain complex behavior and maintenance considerations.",
+          "Provide additional implementation context."
+        ]
+      }
+    ],
+    "policy": "Do not require detailed documentation for every component."
+  },
+  "project_metadata": {
+    "optional_file": "dv-project.json",
+    "purpose": "Stores project-wide information that cannot conveniently or reliably be obtained from source code.",
+    "required_for_compatibility": false,
+    "source_comments_are_primary_for_component_documentation": true,
+    "no_duplicate_documentation_required": true,
+    "example": {
+      "dvds_version": "1.0.0",
+      "project": "Example Project",
+      "description": "An example software application.",
+      "license": "MIT",
+      "requirements": [],
+      "installation": [],
+      "features": []
+    }
+  },
+  "tool_requirements": {
+    "all_compatible_tools": [
+      "Recognize the official DVDS prefix and supported identifiers.",
+      "Preserve recognized DVDS documentation.",
+      "Do not silently delete unknown identifiers.",
+      "Do not invent descriptions, authors, versions, dependencies, or project requirements.",
+      "Automatically detect information when reliable.",
+      "Associate documentation with the correct component.",
+      "Flag ambiguous or conflicting documentation for review.",
+      "Preserve original source unless the user explicitly authorizes changes.",
+      "Distinguish developer-provided documentation from automatically detected information."
+    ],
+    "tool_roles": [
+      {
+        "tool": "Project Structure Viewer",
+        "responsibility": "Display project and file organization."
+      },
+      {
+        "tool": "File Reference Checker",
+        "responsibility": "Analyze documented and detected file relationships."
+      },
+      {
+        "tool": "Comment Generator",
+        "responsibility": "Create DVDS-compatible comments."
+      },
+      {
+        "tool": "Code Formatter",
+        "responsibility": "Preserve DVDS comments during formatting."
+      },
+      {
+        "tool": "README Generator",
+        "responsibility": "Collect and organize DVDS documentation into a README."
+      }
+    ],
+    "deployment": "Each tool remains independently usable and packageable; no central DVDS runtime is required."
+  },
+  "compatibility": {
+    "versioning": {
+      "scheme": "semantic",
+      "major": "Breaking changes to identifiers, syntax, or established meanings.",
+      "minor": "New identifiers or backward-compatible capabilities.",
+      "patch": "Clarifications, corrections, and non-breaking specification improvements."
+    },
+    "unknown_identifiers": "Preserve when possible; tools may ignore identifiers they do not understand without damaging source documentation.",
+    "conformance": [
+      "Recognizes the official DVDS prefix and supported identifiers.",
+      "Preserves documentation it does not understand.",
+      "Follows defined documentation scopes and association rules.",
+      "Does not fabricate missing information.",
+      "Preserves documentation during supported file operations."
+    ]
+  },
+  "future_extensions": [
+    "Additional programming language conventions.",
+    "Structured API documentation.",
+    "Database and schema documentation.",
+    "Automated documentation quality checks.",
+    "Documentation coverage reports.",
+    "Cross-project documentation references."
+  ],
+  "technical_specification": {
+    "version": "1.1.0",
+    "selected_architecture": {
+      "parsing": "hybrid",
+      "association": "strict",
+      "standardized_output": "json"
+    },
+    "processing_pipeline": [
+      {
+        "stage": 1,
+        "id": "input_normalization",
+        "requirements": [
+          "Read source as UTF-8 when possible.",
+          "Preserve the original source bytes or an unchanged source copy for all read-only operations.",
+          "Record the logical file path supplied by the project or caller.",
+          "Do not execute, evaluate, import, or otherwise run source code."
+        ]
+      },
+      {
+        "stage": 2,
+        "id": "language_identification",
+        "requirements": [
+          "Identify language using explicit caller selection first, then reliable file extension or declared project metadata.",
+          "Do not infer a language solely from a filename when the extension is ambiguous.",
+          "If language identification is uncertain, return an unsupported_or_unknown_language diagnostic and perform only safe comment-preservation operations."
+        ]
+      },
+      {
+        "stage": 3,
+        "id": "lexical_scan",
+        "requirements": [
+          "Use a language-aware lexical scanner or tokenizer to distinguish comments, strings, templates, regular-expression literals where applicable, and code.",
+          "Recognize DVDS identifiers only inside comment regions or supported project metadata.",
+          "Never treat text resembling @dv.* inside a string, template literal, raw string, or ordinary code as a DVDS identifier.",
+          "Record comment start and end offsets and line and column positions.",
+          "Do not rewrite comments during extraction."
+        ]
+      },
+      {
+        "stage": 4,
+        "id": "structure_detection",
+        "requirements": [
+          "Use lightweight language-aware structural parsing to identify supported declarations and their boundaries.",
+          "Detect supported constructs such as functions, methods, classes, interfaces, properties, imports, exports, and file-level structure where the adapter supports them.",
+          "Extract declaration names and parameter names only when the adapter can identify them reliably.",
+          "Do not claim full semantic or compiler-level understanding.",
+          "If syntax is malformed or unsupported, retain safely extracted comments and return a parsing diagnostic rather than guessing."
+        ]
+      },
+      {
+        "stage": 5,
+        "id": "identifier_parsing",
+        "requirements": [
+          "Parse the @dv.identifier token and its value according to the identifier definition in the base DVDS specification.",
+          "Preserve the raw comment text and raw identifier value.",
+          "Trim surrounding whitespace for normalized values without changing the raw value.",
+          "For structured values, split on the defined delimiter only where the syntax permits it; preserve remaining delimiters inside the final free-text field.",
+          "Allow repeated identifiers.",
+          "Preserve unknown identifiers and their raw values."
+        ]
+      },
+      {
+        "stage": 6,
+        "id": "strict_association",
+        "requirements": [
+          "Associate a documentation block only when a deterministic rule identifies exactly one target of a compatible scope.",
+          "Do not attach documentation to the nearest or most likely declaration based only on distance.",
+          "If zero or multiple valid targets exist, leave the documentation unassociated and emit a diagnostic.",
+          "Do not silently reinterpret an identifier to make its scope fit a target.",
+          "Use the explicit scope rules and precedence defined in this specification."
+        ]
+      },
+      {
+        "stage": 7,
+        "id": "normalization",
+        "requirements": [
+          "Create normalized JSON records using the output schema in this specification.",
+          "Keep developer-documented data separate from automatically detected data.",
+          "Keep unresolved and conflicting data visible as diagnostics.",
+          "Do not fill missing values with fabricated defaults."
+        ]
+      }
+    ],
+    "hybrid_parser": {
+      "definition": "A deterministic combination of lexical scanning, lightweight language-aware structural parsing, and conservative fallback behavior.",
+      "prohibited_shortcut": "Regular-expression-only parsing is not sufficient for identifying code structure or safely distinguishing comments from string contents.",
+      "components": [
+        {
+          "component": "comment_scanner",
+          "responsibility": "Find native language comment regions without matching comment-like text inside strings or other non-comment lexical regions."
+        },
+        {
+          "component": "dvds_tag_parser",
+          "responsibility": "Extract recognized and unknown @dv.* identifiers, raw values, normalized values, and source positions."
+        },
+        {
+          "component": "structure_adapter",
+          "responsibility": "Identify declarations and structural boundaries supported by the selected language adapter."
+        },
+        {
+          "component": "association_engine",
+          "responsibility": "Apply deterministic scope and position rules and return associated or unassociated records."
+        },
+        {
+          "component": "json_normalizer",
+          "responsibility": "Produce the standardized JSON output and diagnostics."
+        }
+      ],
+      "fallback": [
+        "If lexical scanning succeeds but structural parsing does not, emit extracted documentation as unassociated.",
+        "If a construct is not supported by an adapter, do not infer its boundaries from indentation or proximity alone.",
+        "A fallback may preserve data but must not create a high-confidence association."
+      ]
+    },
+    "language_adapter_contract": {
+      "required_capabilities": [
+        "Declare supported file extensions and language identifiers.",
+        "Recognize the language's native line and block comment forms where applicable.",
+        "Tokenize enough syntax to distinguish comments from strings and code.",
+        "Identify supported declaration kinds and their source ranges.",
+        "Expose declaration names and parameter names when reliably available.",
+        "Report unsupported syntax and parse limitations.",
+        "Preserve source offsets and line and column locations."
+      ],
+      "optional_capabilities": [
+        "Identify nested scopes.",
+        "Identify class properties and constructors.",
+        "Identify imports and exports.",
+        "Identify module boundaries.",
+        "Identify anonymous functions when a stable parent declaration provides an unambiguous identity."
+      ],
+      "adapter_output": {
+        "language": "string",
+        "file_path": "string",
+        "declarations": [
+          {
+            "kind": "function | method | class | interface | property | module | section | other-supported-kind",
+            "name": "string or null",
+            "start_offset": "integer",
+            "end_offset": "integer",
+            "start_line": "integer",
+            "start_column": "integer",
+            "end_line": "integer",
+            "end_column": "integer",
+            "parent_id": "string or null",
+            "parameters": [
+              "string"
+            ]
+          }
+        ],
+        "diagnostics": []
+      },
+      "unsupported_language_behavior": "The implementation may extract no documentation or only safely recognized comment content, but it must not claim structural association without a compatible adapter."
+    },
+    "association_rules": {
+      "general": [
+        "Association is deterministic and strict.",
+        "A documentation block may be associated with only one target unless an identifier explicitly has project-wide scope.",
+        "Whitespace between a documentation block and its target is permitted.",
+        "Executable code between a documentation block and its target breaks direct-preceding association.",
+        "An intervening unrelated documentation block breaks direct-preceding association unless the adapter can prove both blocks form one contiguous documentation group for the same target.",
+        "A comment inside a declaration's body is not documentation for the enclosing declaration by default.",
+        "A trailing comment on the same logical line as a declaration may associate with that declaration only when the language adapter can identify the declaration unambiguously.",
+        "No association may be based solely on nearest distance."
+      ],
+      "association_methods": [
+        {
+          "id": "explicit_project_metadata",
+          "rule": "Project-level metadata in the optional dv-project.json file is associated with the project."
+        },
+        {
+          "id": "explicit_scope_identifier",
+          "rule": "Identifiers whose allowed scope uniquely identifies project or file scope are associated with that scope; identifiers requiring a declaration target still require a valid structural target."
+        },
+        {
+          "id": "preceding_documentation_block",
+          "rule": "A contiguous documentation comment block immediately preceding exactly one supported declaration, with only whitespace between them, is associated with that declaration when all identifiers in the block are scope-compatible."
+        },
+        {
+          "id": "trailing_same_line_comment",
+          "rule": "A comment on the same logical line as a supported declaration may be associated with that declaration if the adapter confirms the relationship."
+        },
+        {
+          "id": "explicit_section_marker",
+          "rule": "A @dv.section block is associated with a section only when the adapter identifies a corresponding section boundary or named region. Otherwise it remains unassociated."
+        }
+      ],
+      "file_scope": {
+        "rule": "File-scope documentation must be explicitly identifiable through file-compatible identifiers such as @dv.file, @dv.license, or @dv.module, or through an adapter-defined unambiguous file-header construct.",
+        "warning": "A leading @dv.description comment alone is not automatically treated as file documentation if it directly precedes a declaration; it associates with that declaration under the preceding-documentation rule."
+      },
+      "scope_precedence": [
+        "Project metadata file scope",
+        "Explicitly identified project scope",
+        "Explicitly identified file or module scope",
+        "Exact declaration association",
+        "Unassociated"
+      ],
+      "scope_validation": {
+        "rule": "Every identifier's declared allowed scopes in the base specification must be checked against the proposed target scope.",
+        "invalid_scope": "Do not attach an identifier to an incompatible target. Emit scope_mismatch and preserve the raw identifier.",
+        "mixed_scope_block": "If one comment block contains identifiers that require incompatible targets, do not split the block automatically. Leave the block unassociated and emit mixed_scope_block."
+      },
+      "confidence": {
+        "high": "A single target is established by an explicit project/file marker or exact adapter-confirmed declaration adjacency.",
+        "none": "No unique target is established.",
+        "policy": "Strict mode does not emit medium or low-confidence associations."
+      }
+    },
+    "comment_grouping": {
+      "rule": "Adjacent comment lines or comment tokens may form one documentation block when the language adapter confirms they are contiguous and no code or unrelated comment intervenes.",
+      "blank_lines": "Whitespace-only lines may occur between a documentation block and its target; blank lines inside a comment sequence do not split the comment token itself.",
+      "ordinary_comments": "An ordinary comment may be included in a documentation block only if the adapter identifies it as part of the same contiguous comment group. Otherwise it is preserved separately.",
+      "multiple_dvds_blocks": "Multiple adjacent DVDS comment blocks may be grouped only when they have the same unambiguous target and compatible scopes."
+    },
+    "identifier_validation": {
+      "known_identifier": "Validate identifier name, value shape, and allowed scope against the identifier registry.",
+      "unknown_identifier": "Preserve token and raw value; mark as unknown_identifier; do not discard or reinterpret.",
+      "malformed_identifier": "Preserve raw text and emit malformed_identifier.",
+      "repeated_identifier": "Preserve all occurrences in source order unless the identifier definition explicitly establishes another behavior.",
+      "structured_values": {
+        "param": {
+          "format": "name | type | description",
+          "minimum_fields": 1,
+          "maximum_fields": 3,
+          "field_behavior": "Fields after the second delimiter remain part of the description."
+        },
+        "returns": {
+          "format": "type | description",
+          "minimum_fields": 1,
+          "maximum_fields": 2,
+          "field_behavior": "Fields after the first delimiter remain part of the description."
+        },
+        "depends": {
+          "format": "dependency-name",
+          "minimum_fields": 1
+        },
+        "example": {
+          "format": "description | example",
+          "minimum_fields": 1,
+          "maximum_fields": 2,
+          "field_behavior": "Fields after the first delimiter remain part of the example."
+        },
+        "property": {
+          "format": "name | type | description",
+          "minimum_fields": 1,
+          "maximum_fields": 3,
+          "field_behavior": "Fields after the second delimiter remain part of the description."
+        }
+      }
+    },
+    "standardized_json_output": {
+      "format": "JSON",
+      "encoding": "UTF-8",
+      "schema_version": "1.1.0",
+      "required_top_level_fields": [
+        "dvds_version",
+        "parser_version",
+        "file",
+        "language",
+        "records",
+        "diagnostics"
+      ],
+      "record_schema": {
+        "id": "string; stable within this parse result",
+        "scope": "project | file | module | class | function | section | unassociated",
+        "kind": "string; normalized declaration kind or documentation block",
+        "name": "string or null",
+        "documentation": [
+          {
+            "identifier": "string",
+            "token": "string",
+            "raw_value": "string",
+            "value": "string, object, or array according to identifier definition",
+            "known": "boolean",
+            "source_range": {
+              "start_offset": "integer",
+              "end_offset": "integer",
+              "start_line": "integer",
+              "start_column": "integer",
+              "end_line": "integer",
+              "end_column": "integer"
+            }
+          }
+        ],
+        "detected": {
+          "name": "string or null",
+          "parameters": [
+            "string"
+          ],
+          "declaration_kind": "string or null"
+        },
+        "provenance": "developer_documented | automatically_detected | mixed | unknown",
+        "association": {
+          "status": "associated | unassociated",
+          "method": "string or null",
+          "confidence": "high | none",
+          "target_id": "string or null"
+        },
+        "source_range": {
+          "start_offset": "integer",
+          "end_offset": "integer",
+          "start_line": "integer",
+          "start_column": "integer",
+          "end_line": "integer",
+          "end_column": "integer"
+        }
+      },
+      "diagnostic_schema": {
+        "code": "string",
+        "severity": "info | warning | error",
+        "message": "string",
+        "file": "string or null",
+        "source_range": "object or null",
+        "record_id": "string or null"
+      },
+      "rules": [
+        "All required top-level fields must be present.",
+        "Use null for unavailable scalar values and empty arrays for known-empty collections.",
+        "Do not omit diagnostics merely because parsing partially succeeded.",
+        "Preserve source order for records and repeated identifiers.",
+        "JSON output must be valid and parseable by a standard JSON parser.",
+        "Consumers must ignore unrecognized optional fields while preserving them when round-tripping is supported."
+      ]
+    },
+    "diagnostic_codes": [
+      {
+        "code": "unsupported_or_unknown_language",
+        "severity": "warning"
+      },
+      {
+        "code": "unsupported_syntax",
+        "severity": "warning"
+      },
+      {
+        "code": "malformed_source",
+        "severity": "warning"
+      },
+      {
+        "code": "unassociated_documentation",
+        "severity": "warning"
+      },
+      {
+        "code": "scope_mismatch",
+        "severity": "warning"
+      },
+      {
+        "code": "mixed_scope_block",
+        "severity": "warning"
+      },
+      {
+        "code": "unknown_identifier",
+        "severity": "info"
+      },
+      {
+        "code": "malformed_identifier",
+        "severity": "warning"
+      },
+      {
+        "code": "duplicate_documentation",
+        "severity": "warning"
+      },
+      {
+        "code": "conflicting_documentation",
+        "severity": "warning"
+      },
+      {
+        "code": "ambiguous_target",
+        "severity": "warning"
+      }
+    ],
+    "determinism": {
+      "requirements": [
+        "The same source bytes, language adapter version, DVDS registry version, and parser options must produce semantically identical JSON output.",
+        "Record ordering must follow source order, except project metadata records which must appear before file records.",
+        "No network calls, runtime code execution, or environment-dependent inference may affect parsing.",
+        "Parser and adapter versions must be included in output."
+      ]
+    },
+    "security_and_preservation": [
+      "Never execute or evaluate source code.",
+      "Treat source comments and metadata as untrusted input.",
+      "Do not follow external references or load dependencies merely to parse documentation.",
+      "Do not modify source files during parsing.",
+      "Limit parser resource use and handle malformed or unusually large inputs safely.",
+      "Escape or safely encode untrusted text when rendering documentation in a user interface."
+    ],
+    "conformance_tests": [
+      {
+        "id": "DVDS-PARSE-001",
+        "case": "DVDS tag inside a string literal",
+        "expected": "Must not be parsed as documentation."
+      },
+      {
+        "id": "DVDS-PARSE-002",
+        "case": "DVDS block immediately before one supported function with whitespace only between",
+        "expected": "Associate with that function if scopes are compatible."
+      },
+      {
+        "id": "DVDS-PARSE-003",
+        "case": "Executable statement between DVDS block and function",
+        "expected": "Do not associate with the function."
+      },
+      {
+        "id": "DVDS-PARSE-004",
+        "case": "One block contains function-only and file-only identifiers",
+        "expected": "Leave the block unassociated and emit mixed_scope_block."
+      },
+      {
+        "id": "DVDS-PARSE-005",
+        "case": "Unknown @dv identifier",
+        "expected": "Preserve raw token and value and emit unknown_identifier."
+      },
+      {
+        "id": "DVDS-PARSE-006",
+        "case": "Malformed or unsupported syntax",
+        "expected": "Preserve safely extracted documentation and report parsing diagnostics; do not guess."
+      },
+      {
+        "id": "DVDS-PARSE-007",
+        "case": "Repeated @dv.param identifiers",
+        "expected": "Preserve each occurrence in source order."
+      },
+      {
+        "id": "DVDS-PARSE-008",
+        "case": "Leading @dv.description immediately before a function",
+        "expected": "Associate with the function, not automatically with the file."
+      },
+      {
+        "id": "DVDS-PARSE-009",
+        "case": "Same-line trailing documentation comment",
+        "expected": "Associate only when the language adapter confirms one exact declaration target."
+      },
+      {
+        "id": "DVDS-PARSE-010",
+        "case": "Unsupported language without adapter",
+        "expected": "Do not claim structural associations."
+      }
+    ]
+  },
+  "change_log": [
+    {
+      "version": "1.1.0",
+      "type": "minor",
+      "summary": "Adds technical parsing and association specification.",
+      "changes": [
+        "Defines hybrid lexical and structural parsing.",
+        "Defines strict deterministic documentation association.",
+        "Defines language adapter contract and fallback behavior.",
+        "Defines normalized JSON output and diagnostic codes.",
+        "Defines deterministic parsing, preservation, security, and conformance tests."
+      ],
+      "compatibility": "Retains all v1.0 identifiers, scopes, principles, and documentation levels. Adds implementation requirements without removing v1.0 definitions."
+    }
+  ]
+}

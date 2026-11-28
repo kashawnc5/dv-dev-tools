@@ -1,0 +1,15 @@
+{
+  "package": "dvd_v2.0",
+  "package_version": "2.0.0",
+  "specification": "DVDS_v1.1.0",
+  "entrypoint": "core/dvds_bundle.js",
+  "language_adapters": [
+    "javascript",
+    "html",
+    "css",
+    "python"
+  ],
+  "runtime_dependencies": [],
+  "network_required": false,
+  "source_execution": false
+}

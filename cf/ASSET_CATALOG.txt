@@ -1,0 +1,10 @@
+Shared DV Dev Tools icon and branding assets copied locally from the approved tool asset package. All assets are included in this standalone ZIP.
+
+REVISION — SHARED DV ASSET SET
+- Shared source assets copied to: assets/icons/shared/
+- Tool identity logo: assets/icons/tools/cf_logo.PNG
+- Header identity: DV Dev Tools mark on the left; CF logo on the right; full tool name removed from the header.
+- Tool color theme: Electric purple (#8B4DE8).
+- Complete reusable documentation package copied to: dvd_v2.0/
+- Package version: dvd_v2.0 (DVDS Core package 2.0.0; normative specification 1.1.0).
+- This revision packages DVDS Core but does not claim full parser integration into the application's workflow.

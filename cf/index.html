@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6f8"><title>DV Code Formatter</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <img class="brand-logo" src="assets/icons/branding/DV_Dev_Tools_small.png" alt="DV Dev Tools">
+  <span class="header-spacer"></span><label class="cf-tool-switch-label" for="dvOtherTools">OTHER TOOLS</label><select class="dv-other-tools cf-tool-switch" id="dvOtherTools" aria-label="Switch to another tool"><option value="">Choose…</option><option value="psv">PSV</option><option value="frc">FRC</option><option value="cg">CG</option><option value="rg">RG</option></select><img class="tool-logo" src="assets/icons/tools/cf_logo.PNG" alt="CF">
+  <button id="themeBtn" class="iconbtn" aria-label="Toggle theme">◐</button>
+</header>
+<main class="shell">
+  <button id="prefsToggle" class="prefsbar" aria-expanded="false"><span><b>Formatting Preferences</b><small id="prefsSummary">4 spaces · standard formatting</small></span><span id="prefsChevron">⌄</span></button>
+  <section id="prefsPanel" class="prefs hidden">
+    <div class="prefgrid">
+      <label>Indentation<select id="indent"><option value="2">2 spaces</option><option value="4" selected>4 spaces</option><option value="8">8 spaces</option><option value="tab">Tabs</option></select></label>
+      <label>Line width<input id="lineWidth" type="number" min="40" max="200" value="100"></label>
+      <label>Blank lines<select id="blankLines"><option value="keep">Preserve where possible</option><option value="one">Limit to one</option><option value="remove">Remove extra blank lines</option></select></label>
+      <label>Section spacing<select id="sectionSpacing"><option value="none">No automatic insertion</option><option value="major" selected>Between major sections and actions</option><option value="generous">More spacing between logical sections</option></select></label>
+      <label>Trailing whitespace<select id="trim"><option value="yes">Remove</option><option value="no">Keep</option></select></label>
+      <label>Final newline<select id="finalNewline"><option value="yes">Add</option><option value="no">Do not add</option></select></label>
+      <label>Quote style<select id="quotes"><option value="preserve">Preserve</option><option value="single">Prefer single quotes*</option><option value="double">Prefer double quotes*</option></select></label>
+      <label>Semicolons<select id="semis"><option value="preserve">Preserve</option><option value="add">Add where supported*</option></select></label>
+      <label>Language<select id="language"><option value="auto">Detect automatically</option><option value="html">HTML</option><option value="xml">XML</option><option value="css">CSS</option><option value="json">JSON</option><option value="javascript">JavaScript (basic)</option><option value="markdown">Markdown</option><option value="text">Plain text cleanup</option></select></label>
+    </div>
+    <p class="hint">*Some options apply only to supported syntax. The formatter does not execute or modify your original file.</p>
+  </section>
+
+  <section class="upload card" id="uploadCard">
+    <div class="uploadicon">⇧</div><h2>Upload a file</h2><p>Choose one source file to format locally on this device.</p>
+    <label class="filebutton" for="fileInput">Choose File</label><input id="fileInput" type="file" accept=".html,.htm,.xml,.css,.json,.js,.mjs,.cjs,.md,.txt">
+    <div id="dropHint" class="drop">Or drop a supported file here</div>
+    <div id="fileMeta" class="filemeta hidden"></div>
+  </section>
+
+  <section id="workArea" class="card hidden">
+    <div class="workhead"><div><span class="eyebrow">SOURCE FILE</span><h2 id="fileName">file</h2><p id="fileInfo" class="muted"></p></div><button id="removeBtn" class="subtle">Remove</button></div>
+    <div class="actions"><button id="formatBtn" class="primary">Format File</button><button id="resetBtn" class="subtle">Reset Preferences</button></div>
+    <div id="status" class="status" aria-live="polite">Ready to format.</div>
+    <div id="result" class="hidden">
+      <div class="resulthead"><h3>Formatted Preview</h3><span id="changeStat" class="pill"></span></div>
+      <div class="panes">
+        <div><label>Original</label><pre id="originalPreview"></pre></div>
+        <div><label>Formatted</label><pre id="formattedPreview"></pre></div>
+      </div>
+      <div class="actions"><button id="downloadBtn" class="primary">Download Formatted File</button><button id="copyBtn" class="subtle">Copy Result</button></div>
+    </div>
+  </section>
+  <footer><span>Local processing · No uploads · No code execution</span><button id="startOver" class="startover">↻ Start Over</button></footer>
+</main>
+<script src="js/formatter.js"></script><script src="../shared/tool-switcher.js"></script>
+<script src="js/app.js"></script>
+</body></html>
