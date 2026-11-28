@@ -1,0 +1,32 @@
+{
+  "hub_version": "1.3.0",
+  "integrated_packages": [
+    {
+      "tool": "RG",
+      "uploaded_archive": "Rg_1.7.zip",
+      "folder": "tools/rg/"
+    },
+    {
+      "tool": "CF",
+      "uploaded_archive": "cf_2.0(1).zip",
+      "folder": "tools/cf/"
+    },
+    {
+      "tool": "PSV",
+      "uploaded_archive": "Psv_2.0(1).zip",
+      "folder": "tools/psv/"
+    },
+    {
+      "tool": "CG",
+      "uploaded_archive": "cg_2.0(2).zip",
+      "folder": "tools/cg/"
+    },
+    {
+      "tool": "FRC",
+      "uploaded_archive": "frc_2.0(1).zip",
+      "folder": "tools/frc/"
+    }
+  ],
+  "integration_method": "Copied each archive's application root contents without changing tool source files.",
+  "container_version": "1.2.0"
+}

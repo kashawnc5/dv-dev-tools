@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>DV Dev Tools</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-heading"><div><strong>DV Dev Tools</strong><small>Developer Utilities Suite</small></div><button class="icon-button close-sidebar" id="closeSidebar" aria-label="Close navigation">×</button></div>
+  <button class="tool-select-heading" id="toolSelectToggle" aria-expanded="true">Select a Tool <span>⌄</span></button>
+  <nav class="tool-nav" id="toolNav">
+    <a class="nav-link active" href="#home" data-page="home"><span>⌂</span>Home</a>
+    <a class="nav-link" href="#psv" data-page="psv"><span>▱</span>Project Structure Viewer (PSV)</a>
+    <a class="nav-link" href="#frc" data-page="frc"><span>↗</span>File Reference Checker (FRC)</a>
+    <a class="nav-link" href="#cf" data-page="cf"><span>‹/›</span>Code Formatter (CF)</a>
+    <a class="nav-link" href="#cg" data-page="cg"><span>▤</span>Comment Generator (CG)</a>
+    <a class="nav-link" href="#rg" data-page="rg"><span>▧</span>README Generator (RG)</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="side-action" id="sidebarThemeToggle"><span>◐</span>Light / Dark Mode</button>
+    <button class="side-action" id="settingsButton"><span>⚙</span>Settings</button>
+    <a class="side-action" href="#about"><span>ⓘ</span>About DV Dev Tools</a>
+    <button class="side-action" id="logoutButton"><span>⇥</span>Log Out</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<button class="sidebar-reopen" id="menuToggle" aria-label="Open navigation" title="Open navigation">☰</button>
+
+<main class="main-content" id="mainContent">
+<section class="home-page" id="homePage">
+  <div class="hero">
+    <div class="hero-top">
+      <div class="hero-brand-mark">DV</div>
+      <div class="hero-title"><h1>DV Dev Tools</h1><p>Independent developer utilities</p></div>
+      <span class="hub-version">Container v1.3.0</span>
+    </div>
+    <h2 class="creator">Built by <span>Kashawn Coleman</span></h2>
+    <p class="intro-copy">A collection of focused tools that help developers inspect, organize, maintain, and document software projects.</p>
+    <div class="purpose-chips">
+      <div class="purpose-chip"><span>◇</span><b>Inspect<br>Projects</b></div>
+      <div class="purpose-chip"><span>‹/›</span><b>Improve<br>Code</b></div>
+      <div class="purpose-chip"><span>▤</span><b>Create<br>Documentation</b></div>
+    </div>
+  </div>
+
+  <div class="section-heading"><div><h2>Explore the Tools</h2><p>Choose a tool to see what it does and how to use it.</p></div></div>
+  <div class="tool-accordion" id="toolAccordion">
+    <article class="tool-card psv" data-tool="psv">
+      <button class="tool-card-heading" aria-expanded="false">
+        <span class="tool-icon">▱</span><span class="tool-heading-copy"><strong>Project Structure Viewer</strong><small>Explore project files and folders.</small><em>PSV</em></span><span class="version">v1.5</span><span class="chevron">⌄</span>
+      </button>
+      <div class="tool-card-body">
+        <section class="detail-block"><h3><span>◎</span>Purpose</h3><p>Inspect a project's directory organization through four visual layouts, with file counts, types, sizes, and folder navigation.</p></section>
+        <section class="detail-block"><h3><span>✓</span>What it can do</h3><ul><li>Display folder and file hierarchy</li><li>Show basic file details</li><li>Summarize project structure</li><li>Switch between Tree, Cards, Branch Map, and Treemap views</li></ul></section>
+        <section class="detail-block"><h3><span>▷</span>How to use</h3><ol><li>Select files, an extracted project folder, or a supported ZIP.</li><li>Inspect the project and review Quick Results.</li><li>Switch views and navigate the directory structure.</li></ol></section>
+        <section class="detail-block limitations"><h3><span>ⓘ</span>Current limitations</h3><ul><li>Read-only inspection; does not modify project files.</li><li>ZIP support depends on browser capabilities.</li></ul></section>
+        <button class="launch-tool" data-launch="psv">Open Project Structure Viewer <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="tool-card frc" data-tool="frc">
+      <button class="tool-card-heading" aria-expanded="false">
+        <span class="tool-icon">↗</span><span class="tool-heading-copy"><strong>File Reference Checker</strong><small>Find missing and inconsistent file references.</small><em>FRC</em></span><span class="version">v1.0.0</span><span class="chevron">⌄</span>
+      </button>
+      <div class="tool-card-body">
+        <section class="detail-block"><h3><span>◎</span>Purpose</h3><p>Scan supported source and documentation files for missing local references, path mismatches, and duplicate filenames.</p></section>
+        <section class="detail-block"><h3><span>✓</span>What it can do</h3><ul><li>Detect supported missing references</li><li>Find capitalization mismatches</li><li>Identify duplicate filenames</li><li>Produce a findings report</li></ul></section>
+        <section class="detail-block"><h3><span>▷</span>How to use</h3><ol><li>Select project files or a ZIP.</li><li>Run the reference check.</li><li>Review findings and investigate issues.</li></ol></section>
+        <section class="detail-block limitations"><h3><span>ⓘ</span>Current limitations</h3><ul><li>Dynamic paths and framework aliases may not be resolved.</li><li>Dynamic paths, aliases, and application-specific conventions may not be resolved.</li></ul></section>
+        <button class="launch-tool" data-launch="frc">Open File Reference Checker <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="tool-card cf" data-tool="cf">
+      <button class="tool-card-heading" aria-expanded="false">
+        <span class="tool-icon">‹/›</span><span class="tool-heading-copy"><strong>Code Formatter</strong><small>Improve code consistency and readability.</small><em>CF</em></span><span class="version">CF_1_2</span><span class="chevron">⌄</span>
+      </button>
+      <div class="tool-card-body">
+        <section class="detail-block"><h3><span>◎</span>Purpose</h3><p>Reformat supported code and text into a more consistent, readable layout.</p></section>
+        <section class="detail-block"><h3><span>✓</span>What it can do</h3><ul><li>Format supported source and data formats</li><li>Preview the formatted result</li><li>Copy or download output</li></ul></section>
+        <section class="detail-block"><h3><span>▷</span>How to use</h3><ol><li>Paste code or load a supported file.</li><li>Choose formatting options.</li><li>Review and export the result.</li></ol></section>
+        <section class="detail-block limitations"><h3><span>ⓘ</span>Current limitations</h3><ul><li>Formatting is lightweight and format-specific.</li><li>It is not a full compiler or universal language formatter.</li></ul></section>
+        <button class="launch-tool" data-launch="cf">Open Code Formatter <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="tool-card cg" data-tool="cg">
+      <button class="tool-card-heading" aria-expanded="false">
+        <span class="tool-icon">▤</span><span class="tool-heading-copy"><strong>Comment Generator</strong><small>Create structured documentation comments for code.</small><em>CG</em></span><span class="version">v1.2</span><span class="chevron">⌄</span>
+      </button>
+      <div class="tool-card-body">
+        <section class="detail-block"><h3><span>◎</span>Purpose</h3><p>Generate editable language-appropriate headers and comments from recognizable code structures.</p></section>
+        <section class="detail-block"><h3><span>✓</span>What it can do</h3><ul><li>Recognize supported code structures</li><li>Generate language-appropriate comment templates</li><li>Edit and export generated comments</li></ul></section>
+        <section class="detail-block"><h3><span>▷</span>How to use</h3><ol><li>Load a source file or paste code.</li><li>Choose documentation options.</li><li>Review, edit, and export comments.</li></ol></section>
+        <section class="detail-block limitations"><h3><span>ⓘ</span>Current limitations</h3><ul><li>Uses deterministic local structural recognition, not AI or a full compiler/parser.</li><li>It cannot prove business intent or what a function does.</li></ul></section>
+        <button class="launch-tool" data-launch="cg">Open Comment Generator <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="tool-card rg" data-tool="rg">
+      <button class="tool-card-heading" aria-expanded="false">
+        <span class="tool-icon">▧</span><span class="tool-heading-copy"><strong>README Generator</strong><small>Create clear documentation for projects and files.</small><em>RG</em></span><span class="version">v0.6.0</span><span class="chevron">⌄</span>
+      </button>
+      <div class="tool-card-body">
+        <section class="detail-block"><h3><span>◎</span>Purpose</h3><p>Generate editable README and Markdown documentation from selected project, folder, or file scopes.</p></section>
+        <section class="detail-block"><h3><span>✓</span>Planned workflow</h3><ul><li>Choose project, folder, or file scope</li><li>Select documentation sections and style</li><li>Generate and review the README</li></ul></section>
+        <section class="detail-block"><h3><span>▷</span>How to use</h3><ol><li>Choose what you want to document.</li><li>Configure the included sections.</li><li>Generate and review the README.</li></ol></section>
+        <section class="detail-block limitations"><h3><span>ⓘ</span>Current status</h3><ul><li>Source analysis is heuristic and generated documentation requires accuracy review.</li></ul></section>
+        <button class="launch-tool" data-launch="rg">Open README Generator <span>→</span></button>
+      </div>
+    </article>
+  </div>
+
+  <div class="about-accordions">
+    <details class="about-card"><summary><span>♙</span>About the Creator — Kashawn Coleman</summary><p>DV Dev Tools is independently created by Kashawn Coleman. The collection is being developed as a set of focused, standalone utilities with a consistent user experience.</p></details>
+    <details class="about-card" id="about"><summary><span>ⓘ</span>About DV Dev Tools</summary><p>The goal is to provide practical tools for inspecting, organizing, maintaining, and documenting software projects. Each application remains independently usable; the Hub provides a common entry point and shared navigation.</p></details>
+  </div>
+  <footer class="home-footer">DV Dev Tools · Independent tools, consistent experience</footer>
+</section>
+</main>
+
+<div class="tool-stage hidden" id="toolStage" aria-hidden="true">
+  <iframe id="toolFrame" title="DV Dev Tool" allow="clipboard-read; clipboard-write"></iframe>
+  <div class="stage-error hidden" id="stageError"><strong>Tool page not found</strong><p>This tool folder does not contain the expected <code>index.html</code>.</p><p>Drop the complete standalone application into its matching <code>tools/</code> folder.</p><button id="stageErrorBack">Return to Hub</button></div>
+</div>
+
+<script src="js/app.js"></script>
+</body></html>
